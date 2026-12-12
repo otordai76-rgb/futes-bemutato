@@ -249,7 +249,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#06b6d4}
         <label class="sor">Kis töltés ekkor [W] <input type="number" value="150"></label>
         <label class="sor">Tele akkunál (negatív = merítés) [W] <input type="number" value="-100"></label>
         <label class="sor">Hálózati vétel tiltás küszöb [W] <input type="number" value="50"></label>
-        <p class="hint">A Deye maga váltja a hálózatra a házat, ha az akku kiürült – ezt a Deye beállítása dönti el, nem a vezérlő. Az akku nem kommunikál: a töltöttséget a vezérlő a feszültségből és az energiamérlegből becsüli.</p>
+        <p class="hint">A Growatt maga váltja a hálózatra a házat, ha az akku kiürült – ezt az inverter beállítása dönti el, nem a vezérlő. Az akku nem kommunikál: a töltöttséget a vezérlő a feszültségből és az energiamérlegből becsüli.</p>
       </div>
     </div>
   </section>
@@ -332,16 +332,16 @@ function rajzolFolyam(){
   s+=kor(56,52,34,SZIN.pv,'☀️',wSz(i.pv),'napelem',i.pv>20);
   s+=kor(160,52,34,SZIN.akku,'🔋',wSz(ak),'akku '+i.soc+'%|'+(ak>30?'töltődik':ak<-30?'merül':'áll'),Math.abs(ak)>30);
   s+=kor(264,52,34,SZIN.halo,'⚡',wSz(i.halo),i.halo>20?'a hálózatról':'hálózat',i.halo>20);
-  s+=kor(160,178,24,'#e9eef7','🔌','','',true)+'<text x="194" y="176" font-size="10.5" fill-opacity=".7">Deye</text><text x="194" y="189" font-size="10.5" fill-opacity=".7">inverter</text>';
+  s+=kor(160,178,24,'#e9eef7','🔌','','',true)+'<text x="194" y="176" font-size="10.5" fill-opacity=".7">Growatt</text><text x="194" y="189" font-size="10.5" fill-opacity=".7">inverter</text>';
   s+=kor(56,266,30,SZIN.haz,'🏠',wSz(i.haz),'a ház',i.haz>20);
   s+=kor(160,266,30,SZIN.futo,'🔥',wSz(i.futo),'puffer|fűtőszál',i.futo>20);
   s+=kor(264,266,30,SZIN.pompa,'💧',wSz(i.pompa),'kútpompa',i.pompa>20);
   $('folyam').innerHTML=s+'</svg>';
   const ossz=i.haz+i.futo+i.pompa;
   $('most').innerHTML='<div class="harom"><div><span>🏠 A ház</span><b>'+watt(i.haz)+'</b></div><div><span>🔥 Fűtőszál</span><b>'+watt(i.futo)+'</b></div><div><span>💧 Kútpompa</span><b>'+watt(i.pompa)+'</b></div></div>'+
-    '<p class="hint">'+(i.halo>20?'Az akku kiürült, ezért most a Deye a hálózatról viszi a házat. A fűtőszál és a pompa ilyenkor soha nem megy.':
+    '<p class="hint">'+(i.halo>20?'Az akku kiürült, ezért most a Growatt a hálózatról viszi a házat. A fűtőszál és a pompa ilyenkor soha nem megy.':
       i.pv>20?'A napelem '+wSz(i.pv)+'-ot ad. Az akku az első; a fölösleget '+(i.pompa?'a kútpompa és ':'')+'a fűtőszál hasznosítja.':
-      'Nincs nap – a ház az akkuból megy (a Deye szigetként működik, amíg az akkuban van energia).')+'</p>';
+      'Nincs nap – a ház az akkuból megy (amíg az akkuban van energia).')+'</p>';
   $('fejKint').innerHTML='<b>'+i.soc+'%</b><span>akku · kint '+H.kint+'°</span>';
   $('fAl').textContent='bemutató – '+H.ido;
 }
@@ -350,8 +350,8 @@ function rajzolAkku(){
   const b=H.tele?badge('b-ok','✅ Tele'):ak>30?badge('b-ok','⬆️ Töltődik'):ak<-30?badge('b-eco','⬇️ Merül'):soc<15?badge('b-buy','🪫 Üres – hálózat'):badge('b-kezi','💤 Áll');
   $('akkuK').innerHTML='<div class="kor-fej"><h3>🔋 Akku</h3>'+b+'</div><div class="nagy">'+soc+'<small>%</small></div>'+
     '<div class="bar"><div style="width:'+soc+'%;background:'+szin+'"></div></div>'+
-    '<div class="kor-all">'+(H.tele?'Tele van. Hogy a Deye ne fogja vissza a napelemet, a fűtőszál egy kicsit többet eszik a fölöslegnél – az akku alig merül (~100 W).':
-      soc<15?'Kiürült – a Deye átadta a házat a hálózatnak. Ha újra süt a nap, előbb az akku töltődik.':
+    '<div class="kor-all">'+(H.tele?'Tele van. Hogy az inverter ne fogja vissza a napelemet, a fűtőszál egy kicsit többet eszik a fölöslegnél – az akku alig merül (~100 W).':
+      soc<15?'Kiürült – a Growatt átadta a házat a hálózatnak. Ha újra süt a nap, előbb az akku töltődik.':
       'Kb. '+szam(soc/100*4.6,1)+' kWh van benne (a feszültségből becsülve). '+(ak<-30?'Most az akkuból megy '+wSz(-ak)+'.':''))+'</div>';
 }
 function tartalyRajz(fel,le,szalBe,extra){
